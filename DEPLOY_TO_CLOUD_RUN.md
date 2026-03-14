@@ -32,7 +32,7 @@ gcloud auth configure-docker [REGION]-docker.pkg.dev
 
 Example:
 ```bash
-gcloud auth configure-docker us-central1-docker.pkg.dev
+gcloud auth configure-docker northamerica-south1-a-docker.pkg.dev
 ```
 
 ## Step 3: Create Artifact Registry Repository (Recommended)
@@ -46,10 +46,7 @@ gcloud artifacts repositories create [REPOSITORY-NAME] \
 
 Example:
 ```bash
-gcloud artifacts repositories create my-repo \
-    --repository-format=docker \
-    --location=us-central1 \
-    --description="Docker repository"
+gcloud artifacts repositories create fixnow --repository-format=docker --location=northamerica-south1 --description="Docker repository"
 ```
 
 ## Step 4: Tag Your Local Image for GCP
@@ -61,7 +58,7 @@ docker tag [LOCAL-IMAGE]:[TAG] [REGION]-docker.pkg.dev/[PROJECT-ID]/[REPOSITORY]
 
 Example:
 ```bash
-docker tag poc:latest us-central1-docker.pkg.dev/my-project-123456/my-repo/poc:latest
+docker tag poc:latest northamerica-south1-docker.pkg.dev/fixnow-490100/fixnow/poc:latest
 ```
 
 ### For Container Registry (GCR):
@@ -71,7 +68,7 @@ docker tag [LOCAL-IMAGE]:[TAG] gcr.io/[PROJECT-ID]/[IMAGE]:[TAG]
 
 Example:
 ```bash
-docker tag poc:latest gcr.io/my-project-123456/poc:latest
+docker tag poc:latest gcr.io/fixnow-490100/poc:latest
 ```
 
 ## Step 5: Push Image to GCP Registry
@@ -83,12 +80,12 @@ docker push [REGION]-docker.pkg.dev/[PROJECT-ID]/[REPOSITORY]/[IMAGE]:[TAG]
 
 Example:
 ```bash
-docker push us-central1-docker.pkg.dev/my-project-123456/my-repo/poc:latest
+docker push northamerica-south1-docker.pkg.dev/fixnow-490100/fixnow/poc:latest
 ```
 
 ### For Container Registry:
 ```bash
-docker push gcr.io/[PROJECT-ID]/[IMAGE]:[TAG]
+docker push gcr.io/fixnow-490100/poc:latest
 ```
 
 Example:
@@ -119,10 +116,8 @@ gcloud run deploy poc-service \
 Example with GCR:
 ```bash
 gcloud run deploy poc-service \
-    --image gcr.io/my-project-123456/poc:latest \
-    --platform managed \
-    --region us-central1 \
-    --allow-unauthenticated
+    --image gcr.io/fixnow-490100/poc:latest \
+    --platform managed --region northamerica-south1 --allow-unauthenticated
 ```
 
 ### Using GCP Console:
